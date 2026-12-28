@@ -7,7 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
-import { fetchInstagramImage } from "./instagram";
+import { fetchInstagramImage, getLatestInstagramPosts } from "./instagram";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -36,6 +36,16 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  app.get("/api/instagram/posts", async (_req, res) => {
+    try {
+      const posts = await getLatestInstagramPosts(4);
+      res.setHeader("Cache-Control", "public, max-age=600");
+      res.json(posts);
+    } catch (error) {
+      console.error("[Instagram] Failed to load posts:", error);
+      res.status(502).json({ error: "Unable to load Instagram posts" });
+    }
+  });
   app.get("/api/instagram/image", async (req, res) => {
     const imageUrl = typeof req.query.url === "string" ? req.query.url : "";
 

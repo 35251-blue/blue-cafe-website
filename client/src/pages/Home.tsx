@@ -4,14 +4,29 @@ import { Link } from "wouter";
 import { ArrowRight, Star, Coffee, Camera, Music, Instagram } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { trpc } from "@/lib/trpc";
+import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
+
+type InstagramPost = {
+  id: string;
+  permalink: string;
+  imageUrl: string;
+  alt: string;
+};
 
 export default function Home() {
   // The userAuth hooks provides authentication state
   // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
   let { user, loading, error, isAuthenticated, logout } = useAuth();
-  const instagramPostsQuery = trpc.instagram.latestPosts.useQuery(undefined, {
+  const instagramPostsQuery = useQuery({
+    queryKey: ["instagram", "latestPosts"],
+    queryFn: async (): Promise<InstagramPost[]> => {
+      const response = await fetch("/api/instagram/posts");
+      if (!response.ok) {
+        throw new Error("Failed to load Instagram posts");
+      }
+      return response.json();
+    },
     staleTime: 10 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
