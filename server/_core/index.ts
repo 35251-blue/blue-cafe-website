@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { fetchInstagramImage } from "./instagram";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -35,6 +36,19 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  app.get("/api/instagram/image", async (req, res) => {
+    const imageUrl = typeof req.query.url === "string" ? req.query.url : "";
+
+    try {
+      const image = await fetchInstagramImage(imageUrl);
+      res.setHeader("Content-Type", image.contentType);
+      res.setHeader("Cache-Control", "public, max-age=600");
+      res.send(image.body);
+    } catch (error) {
+      console.error("[Instagram] Failed to proxy image:", error);
+      res.status(400).json({ error: "Unable to load Instagram image" });
+    }
+  });
   // tRPC API
   app.use(
     "/api/trpc",

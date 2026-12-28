@@ -4,11 +4,17 @@ import { Link } from "wouter";
 import { ArrowRight, Star, Coffee, Camera, Music, Instagram } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
   // The userAuth hooks provides authentication state
   // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
   let { user, loading, error, isAuthenticated, logout } = useAuth();
+  const instagramPostsQuery = trpc.instagram.latestPosts.useQuery(undefined, {
+    staleTime: 10 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
 
   return (
     <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
@@ -217,27 +223,50 @@ export default function Home() {
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { src: "/images/insta-neon.jpg", alt: "Art Coffee & Good Vibes Neon Sign" },
-                { src: "/images/insta-hand.jpg", alt: "62 Problems Hand Gesture" },
-                { src: "/images/insta-lemonade.jpg", alt: "Blue Lemonade on Colorful Table" },
-                { src: "/images/insta-entrance.jpg", alt: "Blue Cafe Entrance Art Basel" }
-              ].map((item, i) => (
-                <Link key={i} href="https://instagram.com/bluecafe.miami" className="group relative aspect-square bg-white border-2 border-foreground neo-shadow overflow-hidden block">
-                  <img 
-                    src={item.src} 
-                    alt={item.alt} 
+              {instagramPostsQuery.isLoading &&
+                Array.from({ length: 4 }).map((_, i) => (
+                  <Skeleton key={i} className="aspect-square border-2 border-foreground neo-shadow rounded-none" />
+                ))}
+
+              {instagramPostsQuery.data?.map(post => (
+                <a
+                  key={post.id}
+                  href={post.permalink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative aspect-square bg-white border-2 border-foreground neo-shadow overflow-hidden block"
+                >
+                  <img
+                    src={post.imageUrl}
+                    alt={post.alt}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                     <Instagram className="h-8 w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-md" />
                   </div>
-                </Link>
+                </a>
               ))}
+
+              {instagramPostsQuery.isError && (
+                <p className="col-span-2 md:col-span-4 text-muted-foreground">
+                  Latest Instagram posts are unavailable right now. Follow{" "}
+                  <a
+                    href="https://instagram.com/bluecafe.miami"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold hover:text-primary"
+                  >
+                    @bluecafe.miami
+                  </a>
+                  .
+                </p>
+              )}
             </div>
             
-            <Button className="bg-secondary text-white border-2 border-foreground neo-shadow font-bold px-8">
-              View More on Instagram
+            <Button asChild className="bg-secondary text-white border-2 border-foreground neo-shadow font-bold px-8">
+              <a href="https://instagram.com/bluecafe.miami" target="_blank" rel="noopener noreferrer">
+                View More on Instagram
+              </a>
             </Button>
           </div>
         </section>
