@@ -23,7 +23,7 @@ export default function Menu() {
       name: "Cuban Sandwich",
       price: "$18.00",
       description: "The Miami classic. Ham, roasted pork, swiss cheese, pickles, and mustard.",
-      image: "/images/cuban-sandwich-enhanced.jpg",
+      image: "/images/cuban-sandwich-enhanced-2.jpg",
       link: "https://order.toasttab.com/online/blue-cafe-1101-nw-23rd-st"
     },
     {
@@ -47,7 +47,7 @@ export default function Menu() {
       image: "/images/cappuccino_processed.png",
       link: "https://order.toasttab.com/online/blue-cafe-1101-nw-23rd-st"
     },
-    {
+    /* {
       name: "Cherry Burrata Salad",
       price: "$18.00",
       description: "A fluffy cloud of burrata landing on a bed of peppery arugula, juicy cherry tomatoes, and a glossy balsamic drizzle. Fresh, creamy, and so good...!!",
@@ -60,7 +60,7 @@ export default function Menu() {
       description: "A buttery croissant stuffed with savory ham, melted cheese, and a perfectly cooked egg inside. Flaky, golden, and satisfyingly rich.",
       image: "/images/croque-monsieur-clean.png",
       link: "https://order.toasttab.com/online/blue-cafe-1101-nw-23rd-st"
-    }
+    } */
   ];
 
   return (
@@ -104,9 +104,9 @@ export default function Menu() {
                     alt={item.name} 
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 right-2 bg-secondary text-white font-bold px-2 py-0.5 text-sm border-2 border-foreground neo-shadow hidden md:block">
+                  {/* <div className="absolute top-2 right-2 bg-secondary text-white font-bold px-2 py-0.5 text-sm border-2 border-foreground neo-shadow hidden md:block">
                     {item.price}
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* Content */}
@@ -114,7 +114,7 @@ export default function Menu() {
                   <div>
                     <div className="flex justify-between items-start mb-1">
                       <h3 className="font-display font-bold text-xl leading-tight">{item.name}</h3>
-                      <span className="font-bold text-lg md:hidden">{item.price}</span>
+                      {/* <span className="font-bold text-lg md:hidden">{item.price}</span> */}
                     </div>
                     <p className="font-sans text-sm text-muted-foreground leading-snug line-clamp-2 md:line-clamp-none">
                       {item.description}
