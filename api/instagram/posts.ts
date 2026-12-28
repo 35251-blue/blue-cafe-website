@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { getLatestInstagramPosts } from "../../server/_core/instagram";
+import { getLatestInstagramPosts } from "../../server/_core/instagram.js";
 
 export default async function handler(_req: IncomingMessage, res: ServerResponse) {
   try {

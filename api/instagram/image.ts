@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { fetchInstagramImage } from "../../server/_core/instagram";
+import { fetchInstagramImage } from "../../server/_core/instagram.js";
 
 function getImageUrl(req: IncomingMessage): string {
   const host = req.headers.host ?? "localhost";
