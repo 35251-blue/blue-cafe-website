@@ -209,7 +209,7 @@ export default function Home() {
               </h2>
               
               <p className="font-sans text-xl md:text-2xl font-medium text-muted-foreground">
-                Wine, beer and frose all day. The perfect spot to unwind with friends after the museum. 
+                Wine, beer and frosé all day. The perfect spot to unwind with friends after the museum. 
                 <br/>
                 {/* <span className="font-bold text-foreground">Ask for our Wine Bucket Special!</span> */}
               </p>
