@@ -99,7 +99,7 @@ export default function Events() {
               <h3 className="font-display font-bold text-2xl mb-4">Contact Event Planner</h3>
               <div className="flex items-center gap-4 text-xl font-bold text-primary">
                 <Phone className="h-6 w-6" />
-                <a href="tel:7866746397" className="hover:underline">786-674-6397</a>
+                <a href="tel:7869675997" className="hover:underline">786-967-5997</a>
               </div>
               <p className="mt-2 text-muted-foreground">Call or text us directly for immediate inquiries.</p>
             </div>

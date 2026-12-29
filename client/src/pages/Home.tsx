@@ -209,9 +209,9 @@ export default function Home() {
               </h2>
               
               <p className="font-sans text-xl md:text-2xl font-medium text-muted-foreground">
-                Wine, beer, and the best playlist in Miami. The perfect spot to unwind with friends after the museum. 
-                <br/><br/>
-                <span className="font-bold text-foreground">Ask for our Wine Bucket Special!</span>
+                Wine, beer and frose all day. The perfect spot to unwind with friends after the museum. 
+                <br/>
+                {/* <span className="font-bold text-foreground">Ask for our Wine Bucket Special!</span> */}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
